@@ -1,0 +1,9 @@
+wrangler.jsonc
+README.md
+node_modules
+.wrangler
+.git
+.dev.vars
+package.json
+package-lock.json
+.npm-cache
