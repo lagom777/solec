@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SOLEC — 1인 AI 제품 보안 점검</title>
+  <meta name="description" content="AI로 만든 1인 웹·SaaS의 취약점을 분석하고, 위험도 순으로 수정까지 지원합니다. 진단에 그치지 않고 패치까지." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">SOLEC</span>
+      <span class="brand-sub">solo security</span>
+    </a>
+    <nav class="nav">
+      <a href="#why">왜 필요한가</a>
+      <a href="#scope">점검 범위</a>
+      <a href="#packages">패키지</a>
+      <a href="#process">진행 방식</a>
+      <a href="#learn">학습·셀프점검</a>
+    </nav>
+    <a class="btn btn-sm" href="#apply">의뢰하기</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-meta">
+        <span class="pill">1인 · AI 제품 전문</span>
+        <span class="pill pill-dim">진단 → 우선순위 → 패치</span>
+      </div>
+      <h1>
+        AI로 만든 사이트,<br />
+        <em>출시 전에 점검</em>하세요.
+      </h1>
+      <p class="lede">
+        1인 개발과 바이브 코딩 제품이 늘수록, 보안은 선택이 아니라
+        <strong>신뢰와 생존의 문제</strong>가 됩니다. SOLEC은 일반 웹 취약점과
+        AI 앱 특화 취약점(API 키 유출, RLS 미설정, 프롬프트 인젝션, 과금 악용)을 함께 점검하고,
+        <strong>가장 위험한 것부터 바로잡습니다.</strong>
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href="#apply">보안 점검 의뢰하기</a>
+        <a class="btn btn-ghost" href="#sample">취약점 사례 보기</a>
+      </div>
+      <dl class="stats">
+        <div>
+          <dt>대상</dt>
+          <dd>1인 · 소규모 AI SaaS</dd>
+        </div>
+        <div>
+          <dt>결과물</dt>
+          <dd>리포트 + 패치 가이드/PR</dd>
+        </div>
+        <div>
+          <dt>우선순위</dt>
+          <dd>치명적 취약점부터 해결</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="strip" aria-label="경고 스트립">
+      <div class="strip-track">
+        <span>API KEY IN CLIENT BUNDLE</span>
+        <span>RLS DISABLED</span>
+        <span>PROMPT INJECTION</span>
+        <span>IDOR ON /api/users</span>
+        <span>WEBHOOK UNSIGNED</span>
+        <span>OPENAI BILLING ABUSE</span>
+        <span>API KEY IN CLIENT BUNDLE</span>
+        <span>RLS DISABLED</span>
+        <span>PROMPT INJECTION</span>
+        <span>IDOR ON /api/users</span>
+        <span>WEBHOOK UNSIGNED</span>
+        <span>OPENAI BILLING ABUSE</span>
+      </div>
+    </section>
+
+    <section id="why" class="section">
+      <div class="section-head">
+        <p class="eyebrow">01 — Why now</p>
+        <h2>1인 AI 제품을 위한 보안은<br />아직 공백입니다.</h2>
+      </div>
+      <div class="why-grid">
+        <article class="card">
+          <h3>만드는 속도 &gt; 지키는 속도</h3>
+          <p>AI로 이틀 만에 출시할 수 있어도, 인증·결제·채팅 로그는 그대로 공격 표면이 됩니다. 기능이 비슷해질수록 남는 차별점은 신뢰입니다.</p>
+        </article>
+        <article class="card">
+          <h3>기존 보안은 과하거나, 얕거나</h3>
+          <p>기업용 모의해킹은 비싸고 느립니다. 저가 자동 스캔은 PDF 리포트만 남깁니다. 1인 개발자에게 필요한 건 “오늘 막아야 할 세 가지”와 실제 수정입니다.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>AI 제품의 취약점은 두 겹입니다</h3>
+          <p><strong>① AI가 작성한 코드·인프라의 취약점</strong> (키 노출, RLS, 권한)<br /><strong>② AI 기능 자체의 취약점</strong> (프롬프트 인젝션, 도구 오용, 데이터 유출). SOLEC은 둘 다 점검합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="scope" class="section">
+      <div class="section-head">
+        <p class="eyebrow">02 — Scope</p>
+        <h2>점검 범위</h2>
+        <p class="section-desc">모든 항목을 검사한다고 약속하지 않습니다. 1인 AI 제품에서 실제로 사고가 나는 지점에 집중합니다.</p>
+      </div>
+      <div class="scope-grid">
+        <div class="scope-col">
+          <header>
+            <span class="tag">Layer A</span>
+            <h3>AI로 만든 앱 · 인프라</h3>
+          </header>
+          <ul>
+            <li>시크릿·API 키 노출 (프론트엔드/저장소/로그)</li>
+            <li>Supabase 등 RLS·권한 정책 설정</li>
+            <li>인증 우회 · IDOR · 관리자 페이지 노출</li>
+            <li>결제·웹훅 서명 검증</li>
+            <li>파일 업로드 · CORS · 요청 속도 제한</li>
+          </ul>
+        </div>
+        <div class="scope-col">
+          <header>
+            <span class="tag tag-amber">Layer B</span>
+            <h3>AI 기능 · 에이전트</h3>
+          </header>
+          <ul>
+            <li>프롬프트 인젝션 · 탈옥(Jailbreak)</li>
+            <li>시스템 프롬프트·사용자 데이터 유출</li>
+            <li>도구·에이전트의 과도한 권한</li>
+            <li>RAG 데이터 경계 침범</li>
+            <li>모델 API 오남용·과금 악용 경로</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sample" class="section sample">
+      <div class="section-head">
+        <p class="eyebrow">03 — Patterns</p>
+        <h2>자주 발견되는 취약점 (예시)</h2>
+      </div>
+      <div class="findings">
+        <article class="finding crit">
+          <div class="finding-top">
+            <span class="sev">CRITICAL</span>
+            <span class="code">SEC-014</span>
+          </div>
+          <h3>클라이언트 번들에 LLM API 키 포함</h3>
+          <p>브라우저 네트워크 탭에서 키가 그대로 노출됩니다. 누구든 키를 복사해 과금을 발생시키거나 사용량을 고갈시킬 수 있습니다.</p>
+          <p class="fix"><span>Fix</span> 서버/엣지(Workers 등) 프록시로 이전, 키 로테이션, 사용량 한도 설정.</p>
+        </article>
+        <article class="finding high">
+          <div class="finding-top">
+            <span class="sev">HIGH</span>
+            <span class="code">SEC-027</span>
+          </div>
+          <h3>공개 anon 키 + RLS 미적용</h3>
+          <p>키 자체가 공개용이어도 테이블 정책이 없으면 전체 행 읽기·쓰기가 가능합니다. 정적 스캐너만으로는 놓치기 쉽습니다.</p>
+          <p class="fix"><span>Fix</span> 테이블별 RLS 적용, 최소 권한 정책, 타 사용자 데이터 접근 테스트.</p>
+        </article>
+        <article class="finding med">
+          <div class="finding-top">
+            <span class="sev">MEDIUM</span>
+            <span class="code">SEC-041</span>
+          </div>
+          <h3>채팅 입력으로 시스템 지시 덮어쓰기</h3>
+          <p>악의적인 사용자 입력이 도구 호출이나 내부 정책을 우회하도록 유도할 수 있습니다. AI 기능 자체가 곧 공격 표면입니다.</p>
+          <p class="fix"><span>Fix</span> 입력 경계 설정, 출력 검증, 도구 allowlist, 권한 분리.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="packages" class="section">
+      <div class="section-head">
+        <p class="eyebrow">04 — Packages</p>
+        <h2>패키지</h2>
+        <p class="section-desc">가격은 파일럿 기준입니다. 점검 범위와 긴급도에 따라 조정됩니다.</p>
+      </div>
+      <div class="pkg-grid">
+        <article class="pkg">
+          <p class="pkg-name">Lite</p>
+          <p class="pkg-price">가격 협의</p>
+          <p class="pkg-who">출시 전 빠른 점검</p>
+          <ul>
+            <li>자동 스캔 + 핵심 항목 수동 리뷰</li>
+            <li>심각도별 이슈 목록</li>
+            <li>우선순위 상위 3~5건 수정 가이드</li>
+            <li>재점검 미포함</li>
+          </ul>
+        </article>
+        <article class="pkg pkg-hot">
+          <p class="pkg-badge">추천</p>
+          <p class="pkg-name">Ship</p>
+          <p class="pkg-price">가격 협의</p>
+          <p class="pkg-who">진단 + 치명적 취약점 패치</p>
+          <ul>
+            <li>Layer A + B 전체 점검</li>
+            <li>재현 방법이 포함된 상세 설명</li>
+            <li>치명·높음 등급 중심 패치 지원</li>
+            <li>패치 후 1회 재점검</li>
+          </ul>
+        </article>
+        <article class="pkg">
+          <p class="pkg-name">Retain</p>
+          <p class="pkg-price">월 단위 협의</p>
+          <p class="pkg-who">출시 후 상시 관리</p>
+          <ul>
+            <li>월 1회 재점검</li>
+            <li>의존성·시크릿 유출 모니터링</li>
+            <li>배포 전 점검 콜</li>
+            <li>긴급 대응 슬롯 (월 한정)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="process" class="section">
+      <div class="section-head">
+        <p class="eyebrow">05 — Process</p>
+        <h2>진행 방식</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-n">01</span>
+          <div>
+            <h3>의뢰</h3>
+            <p>제품 URL, 기술 스택, 저장소 접근 범위, 결제·AI 기능 유무를 확인합니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-n">02</span>
+          <div>
+            <h3>분석</h3>
+            <p>자동 도구와 수동 검토로 취약점을 찾고, 악용 가능성과 사업 영향을 기준으로 우선순위를 정합니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-n">03</span>
+          <div>
+            <h3>보고</h3>
+            <p>취약점을 단순 나열하지 않고, 지금 막아야 할 순서와 수정 방법을 전달합니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-n">04</span>
+          <div>
+            <h3>수정</h3>
+            <p>패키지에 따라 직접 패치하거나, PR 단위로 반영을 지원합니다.</p>
+          </div>
+        </li>
+      </ol>
+      <aside class="note">
+        <strong>범위와 면책</strong> — 합의된 대상과 기간 내에서 점검합니다. “절대 안전”을 보증하지 않으며, 사전 동의 없는 테스트는 진행하지 않습니다. 운영 환경 테스트는 사전 승인 후에만 수행합니다.
+      </aside>
+    </section>
+
+    <section id="learn" class="section learn-hub">
+      <div class="section-head">
+        <p class="eyebrow">06 — Learn &amp; Check</p>
+        <h2>보안을 배우고, 직접 점검해보세요.</h2>
+        <p class="section-desc">전문가에게 맡기기 전에 스스로 위험 신호를 찾을 수 있도록 만들었습니다. 실제 서비스에 공격을 시도하지 않고, 방어 설정과 운영 습관을 확인합니다.</p>
+      </div>
+
+      <div class="hub-tabs" role="tablist" aria-label="보안 학습 도구">
+        <button class="hub-tab is-active" type="button" role="tab" aria-selected="true" data-tab="learn-cards">학습 카드</button>
+        <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="step-guide">단계별 가이드</button>
+        <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="self-check">셀프 진단</button>
+        <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="headers">헤더 점검</button>
+      </div>
+
+      <div class="hub-panel is-active" id="learn-cards" role="tabpanel">
+        <div class="hub-toolbar">
+          <label class="search-box"><span class="sr-only">학습 카드 검색</span><input id="lesson-search" type="search" placeholder="API 키, RLS, 프롬프트 인젝션…" /></label>
+          <div class="filter-row" id="lesson-filters" aria-label="학습 주제 필터"></div>
+        </div>
+        <div class="lesson-grid" id="lesson-grid"></div>
+      </div>
+
+      <div class="hub-panel" id="step-guide" role="tabpanel" hidden>
+        <div class="tool-heading">
+          <span class="tag tag-amber">ZERO TO PRACTICAL</span>
+          <h3>보안은 어려운 도구보다 순서가 먼저입니다.</h3>
+          <p>각 단계를 읽고, 예시를 이해한 뒤, 바로 아래의 작은 행동을 실행해보세요. 공격을 재현하는 실습이 아니라 내 서비스의 노출을 줄이는 방어 중심 학습입니다.</p>
+        </div>
+        <div class="guide-note"><strong>사용법</strong><span>하루에 한 단계씩 진행하고, 발견한 문제는 “현상 → 영향 → 수정 → 재확인”으로 기록하세요.</span></div>
+        <div class="guide-stages" id="guide-stages"></div>
+      </div>
+
+      <div class="hub-panel" id="self-check" role="tabpanel" hidden>
+        <div class="check-intro">
+          <div><span class="tag">SAFE CHECKLIST</span><h3>10분 셀프 진단</h3><p>모르는 항목은 “아니오”로 두세요. 점수가 낮아도 실패가 아니라, 다음에 확인할 순서를 알려주는 신호입니다.</p></div>
+          <div class="score-box"><strong id="check-score">0</strong><span>/ 100</span><small id="check-grade">아직 시작 전</small></div>
+        </div>
+        <div class="progress-track"><span id="check-progress"></span></div>
+        <div class="checklist" id="checklist"></div>
+        <div class="check-actions"><button class="btn btn-ghost" id="copy-check" type="button">결과 복사</button><button class="btn" id="download-check" type="button">점검표 다운로드</button></div>
+      </div>
+
+      <div class="hub-panel" id="headers" role="tabpanel" hidden>
+        <div class="tool-heading"><span class="tag tag-amber">DEFENSIVE TOOL</span><h3>HTTP 보안 헤더 확인</h3><p>응답 헤더를 붙여 넣으면 브라우저 보안에 도움이 되는 기본 설정을 로컬에서만 분석합니다. 비밀번호, 쿠키, API 키는 붙여 넣지 마세요.</p></div>
+        <label class="header-input"><span>응답 헤더</span><textarea id="header-input" rows="8" placeholder="content-security-policy: default-src 'self'\nstrict-transport-security: max-age=31536000\nx-content-type-options: nosniff"></textarea></label>
+        <div class="check-actions"><button class="btn" id="analyze-headers" type="button">헤더 분석하기</button><button class="btn btn-ghost" id="clear-headers" type="button">지우기</button></div>
+        <div class="header-results" id="header-results" aria-live="polite"><p class="empty-state">헤더를 입력하면 결과가 여기에 표시됩니다.</p></div>
+      </div>
+
+      <aside class="learning-path">
+        <strong>추천 학습 순서</strong>
+        <span>① 인증·권한</span><i>→</i><span>② 시크릿·데이터</span><i>→</i><span>③ AI 입력·도구</span><i>→</i><span>④ 운영·모니터링</span>
+      </aside>
+    </section>
+
+    <section id="apply" class="section apply">
+      <div class="apply-panel">
+        <div>
+          <p class="eyebrow">06 — Apply</p>
+          <h2>파일럿 점검 의뢰</h2>
+          <p>현재 파일럿 단계로 소수 제품만 점검합니다. 스택과 상황을 남겨 주시면 진행 가능 여부와 예상 범위를 회신드립니다.</p>
+          <ul class="apply-points">
+            <li>1인 · 소규모 팀</li>
+            <li>웹 · SaaS · AI 기능 제품</li>
+            <li>저장소 또는 스테이징 URL</li>
+          </ul>
+        </div>
+        <form class="form" id="apply-form">
+          <label>
+            <span>이름 / 닉네임</span>
+            <input name="name" type="text" required placeholder="홍길동" autocomplete="name" />
+          </label>
+          <label>
+            <span>이메일</span>
+            <input name="email" type="email" required placeholder="you@example.com" autocomplete="email" />
+          </label>
+          <label>
+            <span>제품 URL 또는 한 줄 소개</span>
+            <input name="product" type="text" required placeholder="https://… 또는 AI 채팅 SaaS" />
+          </label>
+          <label>
+            <span>기술 스택 (아는 범위까지)</span>
+            <input name="stack" type="text" placeholder="Next.js, Supabase, OpenAI…" />
+          </label>
+          <label>
+            <span>가장 걱정되는 부분</span>
+            <textarea name="worry" rows="4" placeholder="키 유출, 결제, 채팅 데이터 유출, 프롬프트 인젝션…"></textarea>
+          </label>
+          <button class="btn btn-block" type="submit">의뢰 메일 작성하기</button>
+          <p class="form-hint" id="form-hint">제출하면 메일 앱이 열립니다. 서버 전송은 아직 연결되어 있지 않습니다.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <span class="brand-name">SOLEC</span>
+      <span class="muted">1인 AI 제품 보안 — 진단과 패치</span>
+    </div>
+    <p class="muted">© <span id="year"></span> SOLEC · 파일럿 운영 중</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="security-hub.js"></script>
+</body>
+</html>
