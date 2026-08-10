@@ -25,12 +25,12 @@ form?.addEventListener("submit", (event) => {
   ].join("\n");
 
   const subject = encodeURIComponent(`[SOLEC 의뢰] ${product.slice(0, 60)}`);
-  const mailto = `mailto:hello@example.com?subject=${subject}&body=${encodeURIComponent(body)}`;
+  const mailto = `mailto:lagom7890@kakao.com?subject=${subject}&body=${encodeURIComponent(body)}`;
 
   // 실제 운영 시 이메일/폼 엔드포인트로 교체
   window.location.href = mailto;
 
   if (hint) {
-    hint.textContent = "메일 앱이 열리지 않으면 hello@example.com 으로 같은 내용을 보내 주세요.";
+    hint.textContent = "메일 앱이 열리지 않으면 lagom7890@kakao.com 으로 같은 내용을 보내 주세요.";
   }
 });
